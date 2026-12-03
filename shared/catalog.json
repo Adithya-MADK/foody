@@ -1,0 +1,1347 @@
+{
+  "menu": [
+    {
+      "id": "burger",
+      "name": "Crispy Chicken Burger",
+      "category": "Burgers",
+      "description": "Golden chicken, fresh greens & our signature house sauce.",
+      "image": "burger",
+      "sizes": {
+        "Small": 950,
+        "Large": 1450
+      },
+      "recipe": {
+        "chicken": 0.15,
+        "buns": 1,
+        "lettuce": 0.02,
+        "tomato": 0.03,
+        "sauce": 0.02
+      },
+      "extras": [
+        "cheese",
+        "egg",
+        "patty"
+      ],
+      "enabled": true,
+      "popular": true
+    },
+    {
+      "id": "rice",
+      "name": "Your Rice & Curry",
+      "category": "Rice & curry",
+      "description": "Choose your main, then spoon in 4 sides \u2014 or 5 with a veg meal. White & red rice included.",
+      "image": "rice",
+      "sizes": {
+        "Single": 450
+      },
+      "ricePricing": {
+        "mains": {
+          "chicken": 450,
+          "fish": 450,
+          "sausage": 400,
+          "egg": 380,
+          "veg": 350
+        },
+        "mainExtras": {
+          "chicken": 200,
+          "fish": 200,
+          "sausage": 100,
+          "egg": 80
+        },
+        "yellow": 50,
+        "sideExtra": 80
+      },
+      "recipe": {},
+      "extras": [],
+      "enabled": true,
+      "popular": true
+    },
+    {
+      "id": "pizza",
+      "name": "Island Chicken Pizza",
+      "category": "Pizza",
+      "description": "A crisp crust, melty cheese & a generous chicken topping.",
+      "image": "pizza",
+      "sizes": {
+        "Regular": 1500,
+        "Medium": 2200,
+        "Large": 2900
+      },
+      "recipe": {
+        "flour": 0.18,
+        "chicken": 0.1,
+        "cheese": 0.08,
+        "tomato": 0.05,
+        "sauce": 0.03
+      },
+      "extras": [
+        "cheese",
+        "mushrooms",
+        "patty"
+      ],
+      "enabled": true,
+      "popular": true
+    },
+    {
+      "id": "friedrice",
+      "name": "Your Fried Rice",
+      "category": "Fried rice",
+      "description": "Wok-tossed rice with chicken, seafood, sausage or egg. Choose your favourite.",
+      "image": "friedrice",
+      "sizes": {
+        "Regular": 800,
+        "Full": 1600
+      },
+      "variantPrices": {
+        "chicken": {
+          "Regular": 800,
+          "Full": 1600
+        },
+        "seafood": {
+          "Regular": 900,
+          "Full": 1800
+        },
+        "sausage": {
+          "Regular": 700,
+          "Full": 1400
+        },
+        "egg": {
+          "Regular": 600,
+          "Full": 1200
+        }
+      },
+      "pricingConfirmed": true,
+      "recipe": {
+        "rice": 0.18,
+        "lettuce": 0.03,
+        "sauce": 0.015
+      },
+      "extras": [
+        "egg",
+        "patty"
+      ],
+      "enabled": true,
+      "popular": true
+    },
+    {
+      "id": "kottu",
+      "name": "Kottu Roti",
+      "category": "Kottu",
+      "description": "Six kitchen favourites. Choose your kottu, then your portion.",
+      "image": "friedrice",
+      "sizes": {
+        "Regular": 750,
+        "Full": 1200
+      },
+      "variantPrices": {
+        "chicken": {
+          "Regular": 750,
+          "Full": 1200
+        },
+        "egg": {
+          "Regular": 600,
+          "Full": 1000
+        },
+        "veg": {
+          "Regular": 450,
+          "Full": 750
+        },
+        "seafood": {
+          "Regular": 800,
+          "Full": 1300
+        },
+        "dolphin-chicken": {
+          "Regular": 850,
+          "Full": 1300
+        },
+        "dolphin-seafood": {
+          "Regular": 900,
+          "Full": 1400
+        },
+        "cheese-chicken": {
+          "Regular": 900,
+          "Full": 1600
+        },
+        "cheese-egg": {
+          "Regular": 800,
+          "Full": 1200
+        },
+        "cheese-veg": {
+          "Regular": 650,
+          "Full": 1000
+        },
+        "cheese-seafood": {
+          "Regular": 1000,
+          "Full": 1750
+        }
+      },
+      "pricingConfirmed": true,
+      "recipe": {
+        "flour": 0.18,
+        "cabbage": 0.06,
+        "sauce": 0.02
+      },
+      "extras": [],
+      "enabled": true
+    },
+    {
+      "id": "sub",
+      "name": "Your Submarine",
+      "category": "Submarines",
+      "description": "A long toasted roll with BBQ, tandoori, masala, devilled sausage or vegetarian filling.",
+      "image": "sub",
+      "sizes": {
+        "Small": 600,
+        "Large": 1000
+      },
+      "variantPrices": {
+        "bbq": {
+          "Small": 600,
+          "Large": 1000
+        },
+        "tandoori": {
+          "Small": 600,
+          "Large": 1000
+        },
+        "masala": {
+          "Small": 600,
+          "Large": 1000
+        },
+        "sausage": {
+          "Small": 500,
+          "Large": 800
+        },
+        "veg": {
+          "Small": 400,
+          "Large": 700
+        }
+      },
+      "pricingConfirmed": true,
+      "recipe": {
+        "subroll": 1,
+        "lettuce": 0.02,
+        "tomato": 0.03,
+        "sauce": 0.01
+      },
+      "extras": [],
+      "enabled": true
+    },
+    {
+      "id": "fishbun",
+      "name": "Classic Fish Bun",
+      "category": "Bakery",
+      "description": "Soft, freshly baked & filled with spiced fish and potato.",
+      "image": "bakery",
+      "sizes": {
+        "Single": 160
+      },
+      "recipe": {
+        "fishbun": 1
+      },
+      "extras": [],
+      "enabled": true
+    },
+    {
+      "id": "eggbun",
+      "name": "Fresh Egg Bun",
+      "category": "Bakery",
+      "description": "Your bakery favourite, baked fresh for a quick bite.",
+      "image": "bakery",
+      "sizes": {
+        "Single": 180
+      },
+      "recipe": {
+        "eggbun": 1
+      },
+      "extras": [],
+      "enabled": true
+    }
+  ],
+  "stock": [
+    {
+      "id": "rice",
+      "name": "White rice",
+      "category": "Grains",
+      "emoji": "\ud83c\udf5a",
+      "qty": 0,
+      "unit": "kg",
+      "min": 10,
+      "cost": 240,
+      "expires": "2027-01-05"
+    },
+    {
+      "id": "redrice",
+      "name": "Red rice",
+      "category": "Grains",
+      "emoji": "\ud83c\udf5a",
+      "qty": 0,
+      "unit": "kg",
+      "min": 5,
+      "cost": 280,
+      "expires": "2026-12-31"
+    },
+    {
+      "id": "yellowrice",
+      "name": "Yellow rice",
+      "category": "Prepared",
+      "emoji": "\ud83c\udf5a",
+      "qty": 0,
+      "unit": "kg",
+      "min": 3,
+      "cost": 360,
+      "expires": "2026-11-22"
+    },
+    {
+      "id": "chicken",
+      "name": "Fresh chicken",
+      "category": "Protein",
+      "emoji": "\ud83c\udf57",
+      "qty": 0,
+      "unit": "kg",
+      "min": 8,
+      "cost": 1400,
+      "expires": "2026-11-23"
+    },
+    {
+      "id": "buns",
+      "name": "Burger buns",
+      "category": "Bakery",
+      "emoji": "\ud83e\udd6f",
+      "qty": 0,
+      "unit": "pcs",
+      "min": 24,
+      "cost": 95,
+      "expires": "2026-11-23"
+    },
+    {
+      "id": "cheese",
+      "name": "Cheddar cheese",
+      "category": "Dairy",
+      "emoji": "\ud83e\uddc0",
+      "qty": 0,
+      "unit": "kg",
+      "min": 2,
+      "cost": 3200,
+      "expires": "2026-12-03"
+    },
+    {
+      "id": "eggs",
+      "name": "Farm eggs",
+      "category": "Protein",
+      "emoji": "\ud83e\udd5a",
+      "qty": 0,
+      "unit": "pcs",
+      "min": 30,
+      "cost": 45,
+      "expires": "2026-12-05"
+    },
+    {
+      "id": "lettuce",
+      "name": "Fresh greens",
+      "category": "Produce",
+      "emoji": "\ud83e\udd6c",
+      "qty": 0,
+      "unit": "kg",
+      "min": 3,
+      "cost": 700,
+      "expires": "2026-11-22"
+    },
+    {
+      "id": "tomato",
+      "name": "Tomatoes",
+      "category": "Produce",
+      "emoji": "\ud83c\udf45",
+      "qty": 0,
+      "unit": "kg",
+      "min": 2,
+      "cost": 480,
+      "expires": "2026-11-25"
+    },
+    {
+      "id": "sauce",
+      "name": "House sauce",
+      "category": "Prepared",
+      "emoji": "\ud83e\udd6b",
+      "qty": 0,
+      "unit": "L",
+      "min": 1,
+      "cost": 850,
+      "expires": "2026-11-28"
+    },
+    {
+      "id": "flour",
+      "name": "Wheat flour",
+      "category": "Grains",
+      "emoji": "\ud83c\udf3e",
+      "qty": 0,
+      "unit": "kg",
+      "min": 8,
+      "cost": 220,
+      "expires": "2027-01-20"
+    },
+    {
+      "id": "dhal",
+      "name": "Red lentils",
+      "category": "Grains",
+      "emoji": "\ud83e\uded8",
+      "qty": 0,
+      "unit": "kg",
+      "min": 3,
+      "cost": 380,
+      "expires": "2027-02-09"
+    },
+    {
+      "id": "potato",
+      "name": "Potatoes",
+      "category": "Produce",
+      "emoji": "\ud83e\udd54",
+      "qty": 0,
+      "unit": "kg",
+      "min": 4,
+      "cost": 350,
+      "expires": "2026-12-01"
+    },
+    {
+      "id": "mushrooms",
+      "name": "Mushrooms",
+      "category": "Produce",
+      "emoji": "\ud83c\udf44",
+      "qty": 0,
+      "unit": "kg",
+      "min": 1,
+      "cost": 1900,
+      "expires": "2026-11-24"
+    },
+    {
+      "id": "fishbun",
+      "name": "Fish buns",
+      "category": "Bakery",
+      "emoji": "\ud83e\udd50",
+      "qty": 0,
+      "unit": "pcs",
+      "min": 10,
+      "cost": 85,
+      "expires": "2026-11-22"
+    },
+    {
+      "id": "eggbun",
+      "name": "Egg buns",
+      "category": "Bakery",
+      "emoji": "\ud83e\udd56",
+      "qty": 0,
+      "unit": "pcs",
+      "min": 10,
+      "cost": 95,
+      "expires": "2026-11-22"
+    },
+    {
+      "id": "fish",
+      "name": "Fish curry portions",
+      "category": "Protein",
+      "emoji": "\ud83d\udc1f",
+      "qty": 0,
+      "unit": "kg",
+      "min": 2,
+      "cost": 1600,
+      "expires": "2026-11-23"
+    },
+    {
+      "id": "sausage",
+      "name": "Sausages",
+      "category": "Protein",
+      "emoji": "\ud83c\udf2d",
+      "qty": 0,
+      "unit": "pcs",
+      "min": 20,
+      "cost": 55,
+      "expires": "2026-11-28"
+    },
+    {
+      "id": "beans",
+      "name": "Green beans",
+      "category": "Produce",
+      "emoji": "\ud83e\udedb",
+      "qty": 0,
+      "unit": "kg",
+      "min": 2,
+      "cost": 600,
+      "expires": "2026-11-24"
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin",
+      "category": "Produce",
+      "emoji": "\ud83c\udf83",
+      "qty": 0,
+      "unit": "kg",
+      "min": 2,
+      "cost": 300,
+      "expires": "2026-11-27"
+    },
+    {
+      "id": "beetroot",
+      "name": "Beetroot",
+      "category": "Produce",
+      "emoji": "\ud83d\udfe3",
+      "qty": 0,
+      "unit": "kg",
+      "min": 2,
+      "cost": 480,
+      "expires": "2026-11-26"
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage",
+      "category": "Produce",
+      "emoji": "\ud83e\udd6c",
+      "qty": 0,
+      "unit": "kg",
+      "min": 2,
+      "cost": 350,
+      "expires": "2026-11-25"
+    },
+    {
+      "id": "brinjal",
+      "name": "Brinjal",
+      "category": "Produce",
+      "emoji": "\ud83c\udf46",
+      "qty": 0,
+      "unit": "kg",
+      "min": 2,
+      "cost": 550,
+      "expires": "2026-11-25"
+    },
+    {
+      "id": "subroll",
+      "name": "Submarine rolls",
+      "category": "Bakery",
+      "emoji": "\ud83e\udd56",
+      "qty": 0,
+      "unit": "pcs",
+      "min": 12,
+      "cost": 160,
+      "expires": "2026-11-23"
+    },
+    {
+      "id": "seafood",
+      "name": "Seafood mix",
+      "category": "Protein",
+      "emoji": "\ud83e\udd90",
+      "qty": 0,
+      "unit": "kg",
+      "min": 1,
+      "cost": 2400,
+      "expires": "2026-11-23"
+    },
+    {
+      "id": "cream",
+      "name": "Cooking cream",
+      "category": "Dairy",
+      "emoji": "\ud83e\udd5b",
+      "qty": 0,
+      "unit": "L",
+      "min": 1,
+      "cost": 1500,
+      "expires": "2026-11-28"
+    }
+  ],
+  "mains": {
+    "chicken": {
+      "name": "Chicken",
+      "emoji": "\ud83c\udf57",
+      "ingredient": "chicken",
+      "qty": 0.15,
+      "price": 450,
+      "extra": 200
+    },
+    "fish": {
+      "name": "Fish",
+      "emoji": "\ud83d\udc1f",
+      "ingredient": "fish",
+      "qty": 0.15,
+      "price": 450,
+      "extra": 200
+    },
+    "sausage": {
+      "name": "Sausage",
+      "emoji": "\ud83c\udf2d",
+      "ingredient": "sausage",
+      "qty": 2,
+      "price": 400,
+      "extra": 100
+    },
+    "egg": {
+      "name": "Egg",
+      "emoji": "\ud83e\udd5a",
+      "ingredient": "eggs",
+      "qty": 1,
+      "price": 380,
+      "extra": 80
+    },
+    "veg": {
+      "name": "Veg",
+      "emoji": "\ud83e\udd6c",
+      "price": 350
+    }
+  },
+  "curries": {
+    "dhal": {
+      "name": "Creamy dhal",
+      "emoji": "\ud83d\udfe1",
+      "ingredient": "dhal",
+      "qty": 0.06,
+      "color": 15055685
+    },
+    "potato": {
+      "name": "Potato curry",
+      "emoji": "\ud83e\udd54",
+      "ingredient": "potato",
+      "qty": 0.07,
+      "color": 14395978
+    },
+    "greens": {
+      "name": "Gotukola mallung",
+      "emoji": "\ud83e\udd6c",
+      "ingredient": "lettuce",
+      "qty": 0.04,
+      "color": 5014839
+    },
+    "beans": {
+      "name": "Green bean curry",
+      "emoji": "\ud83e\udedb",
+      "ingredient": "beans",
+      "qty": 0.06,
+      "color": 7576389
+    },
+    "pumpkin": {
+      "name": "Pumpkin curry",
+      "emoji": "\ud83c\udf83",
+      "ingredient": "pumpkin",
+      "qty": 0.07,
+      "color": 15311166
+    },
+    "beetroot": {
+      "name": "Beetroot curry",
+      "emoji": "\ud83d\udfe3",
+      "ingredient": "beetroot",
+      "qty": 0.06,
+      "color": 10174819
+    },
+    "cabbage": {
+      "name": "Cabbage stir-fry",
+      "emoji": "\ud83e\udd6c",
+      "ingredient": "cabbage",
+      "qty": 0.05,
+      "color": 11517289
+    },
+    "brinjal": {
+      "name": "Brinjal moju",
+      "emoji": "\ud83c\udf46",
+      "ingredient": "brinjal",
+      "qty": 0.05,
+      "color": 7688509
+    }
+  },
+  "extras": {
+    "cheese": {
+      "name": "Extra cheese",
+      "price": 180,
+      "recipe": {
+        "cheese": 0.025
+      }
+    },
+    "egg": {
+      "name": "Fried egg",
+      "price": 120,
+      "recipe": {
+        "eggs": 1
+      }
+    },
+    "patty": {
+      "name": "Extra chicken",
+      "price": 450,
+      "recipe": {
+        "chicken": 0.15
+      }
+    },
+    "mushrooms": {
+      "name": "Mushrooms",
+      "price": 200,
+      "recipe": {
+        "mushrooms": 0.06
+      }
+    }
+  },
+  "variants": {
+    "sub": {
+      "bbq": {
+        "name": "BBQ chicken",
+        "emoji": "\ud83c\udf57",
+        "description": "Smoky glazed chicken",
+        "color": 10047532,
+        "sizes": {
+          "Small": 600,
+          "Large": 1000
+        },
+        "recipe": {
+          "chicken": 0.15,
+          "sauce": 0.025
+        }
+      },
+      "tandoori": {
+        "name": "Tandoori chicken",
+        "emoji": "\ud83c\udf57",
+        "description": "Roasted, aromatic chicken",
+        "color": 12208943,
+        "sizes": {
+          "Small": 600,
+          "Large": 1000
+        },
+        "recipe": {
+          "chicken": 0.15,
+          "sauce": 0.02
+        }
+      },
+      "masala": {
+        "name": "Masala chicken",
+        "emoji": "\ud83c\udf57",
+        "description": "Richly spiced chicken",
+        "color": 11827758,
+        "sizes": {
+          "Small": 600,
+          "Large": 1000
+        },
+        "recipe": {
+          "chicken": 0.15,
+          "sauce": 0.025
+        }
+      },
+      "sausage": {
+        "name": "Devilled sausage",
+        "emoji": "\ud83c\udf2d",
+        "description": "Sausages with a devilled glaze",
+        "color": 11812142,
+        "sizes": {
+          "Small": 500,
+          "Large": 800
+        },
+        "recipe": {
+          "sausage": 2,
+          "sauce": 0.03
+        }
+      },
+      "veg": {
+        "name": "Vegetarian filling",
+        "emoji": "\ud83e\udd6c",
+        "description": "Mushrooms & colourful vegetables",
+        "color": 7246144,
+        "sizes": {
+          "Small": 400,
+          "Large": 700
+        },
+        "recipe": {
+          "mushrooms": 0.08,
+          "cabbage": 0.06
+        }
+      }
+    },
+    "kottu": {
+      "chicken": {
+        "name": "Chicken kottu",
+        "family": "chicken",
+        "emoji": "\ud83c\udf57",
+        "description": "Chopped roti, chicken & egg",
+        "sizes": {
+          "Regular": 750,
+          "Full": 1200
+        },
+        "recipe": {
+          "chicken": 0.12,
+          "eggs": 1
+        }
+      },
+      "egg": {
+        "name": "Egg kottu",
+        "family": "egg",
+        "emoji": "\ud83e\udd5a",
+        "description": "Chopped roti & scrambled egg",
+        "sizes": {
+          "Regular": 600,
+          "Full": 1000
+        },
+        "recipe": {
+          "eggs": 2
+        }
+      },
+      "veg": {
+        "name": "Veg kottu",
+        "family": "veg",
+        "emoji": "\ud83e\udd6c",
+        "description": "Chopped roti & vegetables",
+        "sizes": {
+          "Regular": 450,
+          "Full": 750
+        },
+        "recipe": {
+          "lettuce": 0.04
+        }
+      },
+      "seafood": {
+        "name": "Seafood kottu",
+        "family": "seafood",
+        "emoji": "\ud83e\udd90",
+        "description": "Chopped roti, seafood & egg",
+        "sizes": {
+          "Regular": 800,
+          "Full": 1300
+        },
+        "recipe": {
+          "seafood": 0.15,
+          "eggs": 1
+        }
+      },
+      "dolphin-chicken": {
+        "name": "Dolphin Chicken kottu",
+        "family": "dolphin",
+        "emoji": "\ud83e\udd58",
+        "description": "Creamy chopped roti, chicken & egg",
+        "sizes": {
+          "Regular": 850,
+          "Full": 1300
+        },
+        "recipe": {
+          "chicken": 0.12,
+          "eggs": 1,
+          "cream": 0.06
+        }
+      },
+      "dolphin-seafood": {
+        "name": "Dolphin Seafood kottu",
+        "family": "dolphin",
+        "emoji": "\ud83e\udd90",
+        "description": "Creamy chopped roti, seafood & egg",
+        "sizes": {
+          "Regular": 900,
+          "Full": 1400
+        },
+        "recipe": {
+          "seafood": 0.15,
+          "eggs": 1,
+          "cream": 0.06
+        }
+      },
+      "cheese-chicken": {
+        "name": "Cheese Chicken kottu",
+        "family": "cheese",
+        "emoji": "\ud83e\uddc0",
+        "description": "Melted cheese, chicken & egg",
+        "sizes": {
+          "Regular": 900,
+          "Full": 1600
+        },
+        "recipe": {
+          "cheese": 0.06,
+          "chicken": 0.12,
+          "eggs": 1
+        }
+      },
+      "cheese-egg": {
+        "name": "Cheese Egg kottu",
+        "family": "cheese",
+        "emoji": "\ud83e\uddc0",
+        "description": "Melted cheese & scrambled egg",
+        "sizes": {
+          "Regular": 800,
+          "Full": 1200
+        },
+        "recipe": {
+          "cheese": 0.06,
+          "eggs": 2
+        }
+      },
+      "cheese-veg": {
+        "name": "Cheese Veg kottu",
+        "family": "cheese",
+        "emoji": "\ud83e\uddc0",
+        "description": "Melted cheese & vegetables",
+        "sizes": {
+          "Regular": 650,
+          "Full": 1000
+        },
+        "recipe": {
+          "cheese": 0.06,
+          "lettuce": 0.04
+        }
+      },
+      "cheese-seafood": {
+        "name": "Cheese Seafood kottu",
+        "family": "cheese",
+        "emoji": "\ud83e\uddc0",
+        "description": "Melted cheese, seafood & egg",
+        "sizes": {
+          "Regular": 1000,
+          "Full": 1750
+        },
+        "recipe": {
+          "cheese": 0.06,
+          "seafood": 0.15,
+          "eggs": 1
+        }
+      }
+    },
+    "friedrice": {
+      "chicken": {
+        "name": "Chicken fried rice",
+        "emoji": "\ud83c\udf57",
+        "description": "Wok-tossed rice, chicken & egg",
+        "sizes": {
+          "Regular": 800,
+          "Full": 1600
+        },
+        "recipe": {
+          "chicken": 0.12,
+          "eggs": 1
+        }
+      },
+      "seafood": {
+        "name": "Seafood fried rice",
+        "emoji": "\ud83e\udd90",
+        "description": "Wok-tossed rice, seafood & egg",
+        "sizes": {
+          "Regular": 900,
+          "Full": 1800
+        },
+        "recipe": {
+          "seafood": 0.15,
+          "eggs": 1
+        }
+      },
+      "sausage": {
+        "name": "Sausage fried rice",
+        "emoji": "\ud83c\udf2d",
+        "description": "Wok-tossed rice, sausage & egg",
+        "sizes": {
+          "Regular": 700,
+          "Full": 1400
+        },
+        "recipe": {
+          "sausage": 2,
+          "eggs": 1
+        }
+      },
+      "egg": {
+        "name": "Egg fried rice",
+        "emoji": "\ud83e\udd5a",
+        "description": "Wok-tossed rice & scrambled egg",
+        "sizes": {
+          "Regular": 600,
+          "Full": 1200
+        },
+        "recipe": {
+          "eggs": 2
+        }
+      }
+    }
+  },
+  "sprites": {
+    "burger-bottom": {
+      "file": "assets/photo-food/burger.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        62,
+        48,
+        643,
+        292
+      ]
+    },
+    "burger-patty": {
+      "file": "assets/photo-food/burger.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        800,
+        21,
+        693,
+        304
+      ]
+    },
+    "burger-cheese": {
+      "file": "assets/photo-food/burger.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        44,
+        382,
+        677,
+        273
+      ]
+    },
+    "burger-tomato": {
+      "file": "assets/photo-food/burger.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        804,
+        383,
+        681,
+        269
+      ]
+    },
+    "burger-lettuce": {
+      "file": "assets/photo-food/burger.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        46,
+        722,
+        680,
+        267
+      ]
+    },
+    "burger-top": {
+      "file": "assets/photo-food/burger.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        834,
+        701,
+        627,
+        293
+      ]
+    },
+    "sub-bottom": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        11,
+        151,
+        492,
+        122
+      ]
+    },
+    "sub-top": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        523,
+        133,
+        489,
+        135
+      ]
+    },
+    "sub-greens": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        1032,
+        131,
+        492,
+        146
+      ]
+    },
+    "sub-bbq": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        11,
+        443,
+        491,
+        144
+      ]
+    },
+    "sub-tandoori": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        522,
+        442,
+        491,
+        141
+      ]
+    },
+    "sub-masala": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        1032,
+        442,
+        494,
+        146
+      ]
+    },
+    "sub-sausage": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        12,
+        776,
+        491,
+        153
+      ]
+    },
+    "sub-veg": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        522,
+        770,
+        492,
+        152
+      ]
+    },
+    "fried-egg": {
+      "file": "assets/photo-food/sub.png",
+      "sheetWidth": 1536,
+      "sheetHeight": 1024,
+      "rect": [
+        1049,
+        752,
+        455,
+        208
+      ]
+    },
+    "plate": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        11,
+        18,
+        297,
+        294
+      ]
+    },
+    "rice-white": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        323,
+        15,
+        295,
+        297
+      ]
+    },
+    "rice-red": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        636,
+        24,
+        300,
+        288
+      ]
+    },
+    "rice-yellow": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        960,
+        23,
+        290,
+        285
+      ]
+    },
+    "main-chicken": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        8,
+        312,
+        298,
+        308
+      ]
+    },
+    "main-fish": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        322,
+        328,
+        296,
+        290
+      ]
+    },
+    "main-sausage": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        633,
+        312,
+        309,
+        307
+      ]
+    },
+    "main-egg": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        951,
+        329,
+        299,
+        294
+      ]
+    },
+    "side-dhal": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        7,
+        636,
+        298,
+        292
+      ]
+    },
+    "side-potato": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        320,
+        628,
+        308,
+        299
+      ]
+    },
+    "side-greens": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        638,
+        637,
+        305,
+        291
+      ]
+    },
+    "side-beans": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        954,
+        627,
+        299,
+        296
+      ]
+    },
+    "side-pumpkin": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        9,
+        939,
+        296,
+        293
+      ]
+    },
+    "side-beetroot": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        323,
+        935,
+        298,
+        299
+      ]
+    },
+    "side-cabbage": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        637,
+        945,
+        298,
+        288
+      ]
+    },
+    "side-brinjal": {
+      "file": "assets/photo-food/rice.png",
+      "sheetWidth": 1261,
+      "sheetHeight": 1247,
+      "rect": [
+        949,
+        935,
+        305,
+        302
+      ]
+    },
+    "pizza-base": {
+      "file": "assets/photo-food/pizza.png",
+      "sheetWidth": 1278,
+      "sheetHeight": 1230,
+      "rect": [
+        38,
+        24,
+        574,
+        582
+      ]
+    },
+    "pizza-mushrooms": {
+      "file": "assets/photo-food/pizza.png",
+      "sheetWidth": 1278,
+      "sheetHeight": 1230,
+      "rect": [
+        682,
+        111,
+        522,
+        446
+      ]
+    },
+    "pizza-chicken": {
+      "file": "assets/photo-food/pizza.png",
+      "sheetWidth": 1278,
+      "sheetHeight": 1230,
+      "rect": [
+        58,
+        667,
+        524,
+        515
+      ]
+    },
+    "pizza-cheese": {
+      "file": "assets/photo-food/pizza.png",
+      "sheetWidth": 1278,
+      "sheetHeight": 1230,
+      "rect": [
+        666,
+        654,
+        553,
+        527
+      ]
+    }
+  },
+  "settings": {
+    "name": "FOODY",
+    "address": "Colombo, Sri Lanka",
+    "latitude": 6.9271,
+    "longitude": 79.8612,
+    "deliveryRadiusKm": 15,
+    "deliveryFee": 250,
+    "onlinePayments": false,
+    "uber": false,
+    "pickme": false,
+    "koko": false,
+    "open": false,
+    "locationConfigured": false
+  }
+}

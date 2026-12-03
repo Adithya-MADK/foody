@@ -1,0 +1,73 @@
+name: foody
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: foody
+      POSTGRES_USER: foody
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a unique database password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - kitchen
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foody -d foody"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  api:
+    build: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Public__Url: https://${FOODY_DOMAIN:?Set your real domain}
+      ConnectionStrings__Postgres: Host=postgres;Database=foody;Username=foody;Password=${POSTGRES_PASSWORD}
+      Owner__Email: ${OWNER_EMAIL:?Set the real owner email}
+      Owner__InitialPassword: ${OWNER_INITIAL_PASSWORD:-}
+      Smtp__Host: ${SMTP_HOST:?Configure verification email delivery}
+      Smtp__Port: ${SMTP_PORT:-587}
+      Smtp__UseTls: "true"
+      Smtp__From: ${SMTP_FROM:?Set an authorised sender}
+      Smtp__Username: ${SMTP_USERNAME:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+      PayHere__Enabled: ${PAYHERE_ENABLED:-false}
+      PayHere__Sandbox: ${PAYHERE_SANDBOX:-false}
+      PayHere__MerchantId: ${PAYHERE_MERCHANT_ID:-}
+      PayHere__MerchantSecret: ${PAYHERE_MERCHANT_SECRET:-}
+      Proxy__KnownProxies__0: 172.30.40.2
+    volumes:
+      - food-uploads:/app/wwwroot/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - kitchen
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      FOODY_DOMAIN: ${FOODY_DOMAIN}
+      TLS_EMAIL: ${OWNER_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      kitchen:
+        ipv4_address: 172.30.40.2
+    depends_on:
+      - api
+    restart: unless-stopped
+networks:
+  kitchen:
+    ipam:
+      config:
+        - subnet: 172.30.40.0/24
+volumes:
+  postgres-data:
+  food-uploads:
+  caddy-data:
+  caddy-config:

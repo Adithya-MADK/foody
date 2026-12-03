@@ -1,0 +1,13 @@
+.git
+.env
+**/bin
+**/obj
+**/build
+**/.dart_tool
+**/.gradle
+**/Pods
+web
+mobile/android
+mobile/ios
+mobile/lib
+mobile/test

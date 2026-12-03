@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FOODY · Kitchen desk</title>
+    <link rel="stylesheet" href="/assets/leaflet.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="/">FOODY</a>
+      <p>YOUR KITCHEN, IN HARMONY</p>
+      <nav>
+        <button data-tab="overview">◈ Overview</button><button data-tab="orders">▣ Orders</button
+        ><button data-tab="menu">♧ Food & photos</button><button data-tab="stock">▦ Food storage</button
+        ><button data-tab="reports">↗ Income reports</button><button data-tab="customers">☺ Customers</button
+        ><button data-tab="reviews">★ Reviews</button><button data-tab="settings">⚙ Kitchen settings</button>
+      </nav>
+      <div class="aside-bottom">
+        Sri Lankan flavour.<br />A little less busy.<button id="logout">Sign out</button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <small>KITCHEN DESK</small>
+          <h1 id="title">Good food starts here.</h1>
+        </div>
+        <button id="refresh" class="outline">↻ Refresh</button>
+      </header>
+      <div id="message" role="status"></div>
+      <section id="content"></section>
+      <footer>
+        Live PostgreSQL data · Sri Lanka time · Card & cash payments ·
+        <span id="connection">Connecting…</span>
+      </footer>
+    </main>
+    <dialog id="login">
+      <form id="login-form">
+        <div class="brand">FOODY</div>
+        <h2>Welcome to your kitchen.</h2>
+        <p>Sign in to manage meals, orders and stock.</p>
+        <label
+          >Email<input
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+            placeholder="owner@example.com" /></label
+        ><label
+          >Password<input name="password" type="password" autocomplete="current-password" required
+        /></label>
+        <p id="login-error" role="alert"></p>
+        <button class="primary">Sign in</button><a href="/?action=forgot">Forgot your password?</a
+        ><small>Authorised restaurant owner access only.</small>
+      </form>
+    </dialog>
+    <dialog id="editor"><form id="edit-form"></form></dialog>
+    <script src="/assets/leaflet.js"></script>
+    <script src="/site-config.js"></script>
+    <script src="/admin/admin.js" defer></script>
+  </body>
+</html>

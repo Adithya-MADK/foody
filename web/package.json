@@ -1,0 +1,9 @@
+{
+  "name": "foody-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check dist/app.js && node --check dist/engine.js && node --check dist/food-scene.js && node --check dist/food-materials.js && node --check dist/photo-preview.js && node --check dist/photo-assets.js && node --check dist/admin/admin.js"
+  }
+}

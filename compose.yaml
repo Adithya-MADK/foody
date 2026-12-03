@@ -1,0 +1,42 @@
+name: foody
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: foody
+      POSTGRES_USER: foody
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foody -d foody"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  api:
+    build: .
+    environment:
+      # Local development only. See docs/DEPLOYMENT.md before public hosting.
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Postgres: Host=postgres;Database=foody;Username=foody;Password=${POSTGRES_PASSWORD}
+      Public__Url: ${PUBLIC_URL:-http://localhost:5080}
+      Owner__Email: ${OWNER_EMAIL:?Set the owner email}
+      Owner__InitialPassword: ${OWNER_INITIAL_PASSWORD:-}
+      Smtp__Host: ${SMTP_HOST:-}
+      Smtp__Port: ${SMTP_PORT:-587}
+      Smtp__UseTls: "true"
+      Smtp__From: ${SMTP_FROM:-}
+      Smtp__Username: ${SMTP_USERNAME:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+    ports:
+      - "127.0.0.1:5080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - food-uploads:/app/wwwroot/uploads
+    restart: unless-stopped
+volumes:
+  postgres-data:
+  food-uploads:
