@@ -34,7 +34,7 @@ services:
       PayHere__Sandbox: ${PAYHERE_SANDBOX:-false}
       PayHere__MerchantId: ${PAYHERE_MERCHANT_ID:-}
       PayHere__MerchantSecret: ${PAYHERE_MERCHANT_SECRET:-}
-      Proxy__KnownProxies__0: 172.30.40.2
+      Proxy__KnownProxies__0: 172.30.40.250
     volumes:
       - food-uploads:/app/wwwroot/uploads
     depends_on:
@@ -57,7 +57,7 @@ services:
       - caddy-config:/config
     networks:
       kitchen:
-        ipv4_address: 172.30.40.2
+        ipv4_address: 172.30.40.250
     depends_on:
       - api
     restart: unless-stopped
@@ -66,6 +66,8 @@ networks:
     ipam:
       config:
         - subnet: 172.30.40.0/24
+          # Containers get addresses from .1-.127 only, so Caddy fixed .250 never clashes
+          ip_range: 172.30.40.0/25
 volumes:
   postgres-data:
   food-uploads:

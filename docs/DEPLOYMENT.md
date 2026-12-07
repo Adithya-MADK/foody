@@ -14,7 +14,7 @@ The recommended deployment is one HTTPS origin serving customer web, `/admin/`, 
 6. Verify HTTPS, registration email, verified sign-in, reset and account privacy on the actual domain. Sign into `/admin/`, set kitchen address/pin, inspect meal prices/recipes and receive inventory. New databases start with zero stock and a closed kitchen.
 7. Complete PayHere activation and device testing below, then open the kitchen.
 
-The private Docker network uses 172.30.40.0/24 and trusts only Caddy's fixed proxy address. If changing that network, update `Proxy__KnownProxies__0`. Configure backups of both PostgreSQL and the food-uploads volume; test restoration and limit server operator access. Keep OS/container packages maintained. The database schema is managed with EF Core migrations in `backend/Foody.Api/Data/Migrations`; the API applies pending migrations on start. Take a backup before deploying a new version. Legacy guest orders remain owner-visible and are not automatically attached to an account by matching an email.
+The private Docker network uses 172.30.40.0/24 (other containers get addresses from 172.30.40.0/25) and trusts only Caddy's fixed proxy address 172.30.40.250. If changing that network, update `Proxy__KnownProxies__0`. Configure backups of both PostgreSQL and the food-uploads volume; test restoration and limit server operator access. Keep OS/container packages maintained. The database schema is managed with EF Core migrations in `backend/Foody.Api/Data/Migrations`; the API applies pending migrations on start. Take a backup before deploying a new version. Legacy guest orders remain owner-visible and are not automatically attached to an account by matching an email.
 
 ## PayHere card activation
 

@@ -10,7 +10,7 @@ Customers build their meal, order for dine-in, takeaway or delivery, pay by cash
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-**Live demo:** coming soon · **Android APK:** coming soon
+**Live demo:** [foody-adithya.koreacentral.cloudapp.azure.com](https://foody-adithya.koreacentral.cloudapp.azure.com) · **Android APK:** coming soon
 
 <!-- Screenshots: save new captures with these file names in docs/screenshots/ -->
 | Customer website | Owner dashboard | Mobile app |
