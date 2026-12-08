@@ -66,9 +66,11 @@ class _FoodPhotoState extends State<FoodPhoto> {
     if (photo != null && widget.apiBase.isNotEmpty && !(widget.builder && hasScene)) {
       return SizedBox(
         height: widget.height,
+        width: double.infinity,
         child: Image.network(
           '${widget.apiBase}$photo',
           fit: BoxFit.cover,
+          alignment: Alignment.center,
           errorBuilder: (_, _, _) => const Icon(Icons.restaurant, size: 80),
         ),
       );
