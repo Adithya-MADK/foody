@@ -25,10 +25,10 @@ A separately labelled preview APK can be built by setting `FOODY_PREVIEW_BUILD=t
 
 On macOS, configure the final bundle ID and Apple team in `mobile/ios/Runner.xcworkspace`, then build an IPA with the same FOODY_API_URL define. iOS compilation/signing and physical phone acceptance have not been performed here. Review permissions, branding, privacy URLs and store declarations before submission.
 
-## Supplied preview artifact
+## Published APK
 
-ARM64 Android 7.0+ candidate built successfully in this workspace. APK versionName 1.1.0, ABI-adjusted versionCode 2002, target SDK 36. APK Signature Scheme v2 verified. Development certificate; not a store release.
+The latest signed release APK (Android 7.0+, arm64) is attached to [GitHub Releases](https://github.com/Adithya-MADK/foody/releases/latest) as `foody-android.apk`. It is built against the live API:
 
-SHA-256: `0fb99908d4a1fa641a9a981fdb2f87db9ef92ced708925142f5e27ab0192226c`
-
-Download is separate from the source ZIP. It points to the hosted static Site, which has no transactional backend configured. Account/order/payment activation requires the deployed HTTPS API and rebuilding with its origin.
+```sh
+flutter build apk --release --split-per-abi --target-platform android-arm64 --dart-define=FOODY_API_URL=https://foody-adithya.koreacentral.cloudapp.azure.com
+```
