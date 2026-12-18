@@ -1,0 +1,22 @@
+name: API tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      # The integration tests start their own throwaway PostgreSQL container,
+      # using the Docker that is already installed on the runner.
+      - run: dotnet test backend/Foody.Api.Tests

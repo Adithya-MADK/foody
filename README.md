@@ -4,6 +4,7 @@
 
 Customers build their meal, order for dine-in, takeaway or delivery, pay by cash or card, track the order and review it. The owner runs the kitchen: orders, stock, menu and photos, income reports, reviews and problem customers.
 
+[![API tests](https://github.com/Adithya-MADK/foody/actions/workflows/api-tests.yml/badge.svg?branch=main)](https://github.com/Adithya-MADK/foody/actions/workflows/api-tests.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
