@@ -95,6 +95,32 @@ public class PricingTests
         }
     }
 
+    [Theory]
+    [InlineData("burger", "Small")]
+    [InlineData("pizza", "Regular")]
+    [InlineData("friedrice", "Regular")]
+    [InlineData("kottu", "Regular")]
+    [InlineData("sub", "Small")]
+    public void Default_portion_is_the_cheapest_whatever_order_the_sizes_are_stored_in(string mealId, string expected)
+    {
+        var meal = TestData.Meal(mealId);
+        var reversed = meal.DeepClone().AsObject();
+        reversed["sizes"] = new JsonObject(meal["sizes"]!.AsObject().Reverse()
+            .Select(s => KeyValuePair.Create(s.Key, s.Value?.DeepClone())));
+
+        Assert.Equal(expected, (string)pricing.Default(meal)["size"]!);
+        Assert.Equal(expected, (string)pricing.Default(reversed)["size"]!);
+    }
+
+    [Fact]
+    public void Default_portion_is_the_smaller_one_when_prices_are_equal()
+    {
+        var meal = TestData.Meal("burger");
+        meal["sizes"] = new JsonObject { ["Large"] = 950, ["Small"] = 950 };
+
+        Assert.Equal("Small", (string)pricing.Default(meal)["size"]!);
+    }
+
     [Fact]
     public void Distance_is_zero_at_the_kitchen_and_about_11_km_for_a_tenth_of_a_degree_north()
     {

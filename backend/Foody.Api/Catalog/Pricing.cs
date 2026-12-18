@@ -185,7 +185,7 @@ public sealed class Pricing(CatalogData catalog)
     public JsonObject Default(JsonObject food)
     {
         var id = Json.S(food["id"]);
-        var size = Json.O(food["sizes"]).First().Key;
+        var size = DefaultSize(food, id switch { "sub" => "bbq", "kottu" or "friedrice" => "chicken", _ => "" });
 
         return id switch
         {
@@ -217,6 +217,18 @@ public sealed class Pricing(CatalogData catalog)
 
         return 6371 * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
     }
+
+    /// <summary>
+    /// The cheapest portion, then the smaller one if prices are equal. Never the
+    /// first one stored: PostgreSQL does not keep the order of JSON keys. The web
+    /// (engine.js) and mobile (catalog.dart) apps use the same rule.
+    /// </summary>
+    private static string DefaultSize(JsonObject food, string type) =>
+        Json.O(food["sizes"])
+            .OrderBy(s => Json.D(food["variantPrices"]?[type]?[s.Key], Json.D(s.Value)))
+            .ThenBy(s => PortionFactor(s.Key))
+            .ThenBy(s => s.Key, StringComparer.Ordinal)
+            .First().Key;
 
     private static decimal PortionFactor(string size) => size switch
     {

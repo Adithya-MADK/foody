@@ -152,4 +152,26 @@ void main() {
     );
     store.dispose();
   });
+  test(
+    'quick add uses the cheapest portion whatever order the sizes are in',
+    () {
+      for (final (id, size, price) in [
+        ('burger', 'Small', 950),
+        ('pizza', 'Regular', 1500),
+        ('friedrice', 'Regular', 800),
+        ('kottu', 'Regular', 750),
+        ('sub', 'Small', 600),
+      ]) {
+        final f = cat.food(id);
+        f['sizes'] = Map<String, dynamic>.fromEntries(
+          cat.sizes(f).entries.toList().reversed,
+        );
+        expect(cat.defaults(f)['size'], size, reason: id);
+        expect(cat.quote(f, cat.defaults(f)).price, price, reason: id);
+      }
+      final burger = cat.food('burger');
+      burger['sizes'] = {'Large': 950, 'Small': 950};
+      expect(cat.defaults(burger)['size'], 'Small');
+    },
+  );
 }

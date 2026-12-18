@@ -96,7 +96,7 @@ flutter run --dart-define=FOODY_API_URL=http://10.0.2.2:5080
 ## Tests
 
 ```sh
-dotnet test backend/Foody.Api.Tests   # 85 API tests: pricing, orders, stock, accounts, security, moderation, reports
+dotnet test backend/Foody.Api.Tests   # 92 API tests: pricing, orders, stock, accounts, security, moderation, reports
 cd web && npm test                    # web business rules and UI
 cd mobile && flutter test             # mobile app
 ```

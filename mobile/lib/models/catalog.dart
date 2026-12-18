@@ -83,8 +83,27 @@ class Catalog {
         ingredientAvailable(d['ingredient'].toString(), number(d['qty']));
   }
 
+  static const _portionFactors = {'Large': 1.5, 'Full': 1.5, 'Medium': 1.3};
+
+  /// The cheapest portion, then the smaller one if prices are equal. Never the
+  /// first key: PostgreSQL does not keep the order of JSON keys. Same rule as
+  /// the server's Pricing.cs.
+  String _defaultSize(J f) {
+    final type = f['id'] == 'sub' ? 'bbq' : 'chicken';
+    final all = sizes(f).keys.toList()
+      ..sort((a, b) {
+        final price = variantPrice(f, type, a) - variantPrice(f, type, b);
+        if (price != 0) return price;
+        final portion = (_portionFactors[a] ?? 1.0).compareTo(
+          _portionFactors[b] ?? 1.0,
+        );
+        return portion != 0 ? portion : a.compareTo(b);
+      });
+    return all.first;
+  }
+
   J defaults(J f) {
-    final size = sizes(f).keys.first;
+    final size = _defaultSize(f);
     switch (f['id']) {
       case 'rice':
         return {
@@ -129,7 +148,7 @@ class Catalog {
         config.keys.any((k) => !['size', 'filling'].contains(k))) {
       throw StateError('Choose submarine filling and size.');
     }
-    final factor = {'Large': 1.5, 'Full': 1.5, 'Medium': 1.3}[size] ?? 1.0;
+    final factor = _portionFactors[size] ?? 1.0;
     var price = number(sizes(f)[size]).round();
     final recipe = <String, double>{};
     void add(String key, double qty) {

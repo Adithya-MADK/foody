@@ -162,6 +162,17 @@ public class OrderingIntegrationTests(FoodyApp app) : IntegrationTest(app)
         Assert.False(await BurgerAvailableAsync());
     }
 
+    [Fact]
+    public async Task Menu_shows_a_meal_as_available_while_its_smallest_portion_can_be_made()
+    {
+        var (customer, _) = await NewCustomerAsync();
+        await SetStockAsync("buns", 1); // enough for a small burger, not a large one
+
+        Assert.True(await BurgerAvailableAsync());
+        await PlaceOrderAsync(customer); // and the small one really can be ordered
+        Assert.False(await BurgerAvailableAsync());
+    }
+
     private sealed record Attempt(HttpClient Customer, OrderInput Order, HttpResponseMessage Response);
 
     private async Task<Attempt[]> RaceForTheLastBurgerAsync()
