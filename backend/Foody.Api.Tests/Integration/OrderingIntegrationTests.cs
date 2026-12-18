@@ -49,6 +49,37 @@ public class OrderingIntegrationTests(FoodyApp app) : IntegrationTest(app)
     }
 
     [Fact]
+    public async Task Loser_of_the_last_portion_race_is_told_to_retry_and_then_that_it_is_sold_out()
+    {
+        var race = await RaceForTheLastBurgerAsync();
+
+        var loser = Assert.Single(race, r => r.Response.StatusCode != HttpStatusCode.OK);
+        Assert.Contains("Retry", await ErrorAsync(loser.Response, HttpStatusCode.Conflict));
+
+        var retry = await OrderAsync(loser.Customer, loser.Order);
+        Assert.Contains("Burger buns is unavailable", await ErrorAsync(retry, HttpStatusCode.BadRequest));
+    }
+
+    [Fact]
+    public async Task Ten_customers_competing_for_three_portions_buy_exactly_three()
+    {
+        await SetStockAsync("buns", 3);
+        var customers = new List<HttpClient>();
+        for (var i = 0; i < 10; i++)
+        {
+            customers.Add((await NewCustomerAsync($"customer{i}@example.com")).Client);
+        }
+
+        App.Gate.HoldUntil(orders: 10);
+        var results = await Task.WhenAll(customers.Select(OrderUntilAnsweredAsync));
+
+        Assert.Equal(3, results.Count(status => status == HttpStatusCode.OK));
+        Assert.Equal(7, results.Count(status => status == HttpStatusCode.BadRequest)); // sold out
+        Assert.Equal(3, await OrderCountAsync());
+        Assert.Equal(0m, await StockOfAsync("buns"));
+    }
+
+    [Fact]
     public async Task Cancelling_returns_the_stock_exactly_once()
     {
         var (customer, _) = await NewCustomerAsync();
@@ -147,6 +178,22 @@ public class OrderingIntegrationTests(FoodyApp app) : IntegrationTest(app)
             var order = TestData.TakeawayBurger();
             return new(customer, order, await OrderAsync(customer, order));
         }
+    }
+
+    /// <summary>Repeats the same request while the API answers "retry".</summary>
+    private static async Task<HttpStatusCode> OrderUntilAnsweredAsync(HttpClient customer)
+    {
+        var order = TestData.TakeawayBurger();
+        for (var attempt = 0; attempt < 25; attempt++)
+        {
+            var status = (await OrderAsync(customer, order)).StatusCode;
+            if (status != HttpStatusCode.Conflict)
+            {
+                return status;
+            }
+            await Task.Delay(Random.Shared.Next(10, 60));
+        }
+        return HttpStatusCode.Conflict;
     }
 
     private async Task<bool> BurgerAvailableAsync()

@@ -25,7 +25,7 @@ public static class SecurityMiddleware
                 ctx.Response.StatusCode = StatusCodes.Status400BadRequest;
                 await ctx.Response.WriteAsJsonAsync(new { error = e.Message });
             }
-            catch (Exception e) when (IsBadInput(e) && ctx.Request.Path.StartsWithSegments("/api"))
+            catch (Exception e) when (IsBadInput(e) && !IsDatabaseConflict(e) && ctx.Request.Path.StartsWithSegments("/api"))
             {
                 app.Logger.LogWarning(e, "Invalid request");
                 ctx.Response.StatusCode = StatusCodes.Status400BadRequest;
@@ -34,7 +34,7 @@ public static class SecurityMiddleware
             catch (Exception e)
             {
                 app.Logger.LogError(e, "Request failed");
-                var conflict = e is DbUpdateException or Npgsql.PostgresException;
+                var conflict = IsDatabaseConflict(e);
                 ctx.Response.StatusCode = conflict ? StatusCodes.Status409Conflict : StatusCodes.Status500InternalServerError;
                 await ctx.Response.WriteAsJsonAsync(new
                 {
@@ -91,6 +91,14 @@ public static class SecurityMiddleware
             await next();
         });
     }
+
+    /// <summary>
+    /// Another request changed the same data first. Npgsql wraps the error in an
+    /// InvalidOperationException when it considers a retry worthwhile.
+    /// </summary>
+    private static bool IsDatabaseConflict(Exception e) =>
+        e is DbUpdateException or Npgsql.PostgresException
+        || (e is InvalidOperationException && e.InnerException is DbUpdateException or Npgsql.PostgresException);
 
     private static bool IsBadInput(Exception e) =>
         e is System.Text.Json.JsonException or FormatException or InvalidOperationException;

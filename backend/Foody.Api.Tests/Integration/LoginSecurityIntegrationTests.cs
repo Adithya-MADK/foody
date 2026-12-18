@@ -43,6 +43,19 @@ public class LoginSecurityIntegrationTests(FoodyApp app) : IntegrationTest(app)
     }
 
     [Fact]
+    public async Task Writing_the_url_differently_does_not_avoid_the_sign_in_limit()
+    {
+        var attacker = App.NewClient();
+        await GuessPasswordsAsync(attacker, LoginsPerMinute);
+
+        foreach (var sameEndpoint in new[] { "/api/auth/LOGIN", "/API/auth/login", "/api/auth/login/" })
+        {
+            var response = await attacker.PostAsJsonAsync(sameEndpoint, new { email = OwnerEmail, password = Password });
+            Assert.True(response.StatusCode == HttpStatusCode.TooManyRequests, $"{sameEndpoint} answered {(int)response.StatusCode}");
+        }
+    }
+
+    [Fact]
     public async Task Order_requests_are_limited_per_ip_address()
     {
         var (customer, _) = await NewCustomerAsync();
