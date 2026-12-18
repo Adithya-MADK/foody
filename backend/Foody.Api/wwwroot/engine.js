@@ -552,6 +552,16 @@ export function migrateState(state) {
   }
   return state;
 }
+const PORTION_FACTORS = { Small: 1, Large: 1.5, Regular: 1, Full: 1.5, Medium: 1.3, Single: 1 };
+// The cheapest portion, then the smaller one if prices are equal. Never the first
+// key: PostgreSQL does not keep the order of JSON keys. Same rule as Pricing.cs.
+const defaultSize = (food, type) =>
+  Object.keys(food.sizes).sort(
+    (a, b) =>
+      variantPrice(food, type, a) - variantPrice(food, type, b) ||
+      (PORTION_FACTORS[a] || 1) - (PORTION_FACTORS[b] || 1) ||
+      (a < b ? -1 : 1),
+  )[0];
 export const defaultConfig = (food) =>
   food.id === "rice"
     ? {
@@ -564,14 +574,14 @@ export const defaultConfig = (food) =>
         sideExtras: {},
       }
     : food.id === "sub"
-      ? { size: Object.keys(food.sizes)[0], filling: "bbq" }
+      ? { size: defaultSize(food, "bbq"), filling: "bbq" }
       : food.id === "kottu"
-        ? { size: Object.keys(food.sizes)[0], type: "chicken" }
+        ? { size: defaultSize(food, "chicken"), type: "chicken" }
         : food.id === "friedrice"
-          ? { size: Object.keys(food.sizes)[0], type: "chicken", extras: [], spice: "Medium" }
+          ? { size: defaultSize(food, "chicken"), type: "chicken", extras: [], spice: "Medium" }
           : food.custom
-            ? { size: Object.keys(food.sizes)[0], extras: [] }
-            : { size: Object.keys(food.sizes)[0], extras: [], spice: "Medium" };
+            ? { size: defaultSize(food), extras: [] }
+            : { size: defaultSize(food), extras: [], spice: "Medium" };
 export function ingredientAvailable(state, id, qty) {
   const s = state.stock.find((s) => s.id === id);
   return !!s && s.qty >= qty && s.expires >= TODAY;
@@ -664,7 +674,7 @@ export function quote(food, config = defaultConfig(food)) {
   const extras = [...new Set(config.extras || [])];
   if (extras.some((id) => !food.extras.includes(id)))
     throw Error("This extra is not available for this meal.");
-  const factor = { Small: 1, Large: 1.5, Regular: 1, Full: 1.5, Medium: 1.3, Single: 1 }[config.size] || 1;
+  const factor = PORTION_FACTORS[config.size] || 1;
   let price = food.sizes[config.size];
   const recipe = {};
   for (const [id, qty] of Object.entries(food.recipe))

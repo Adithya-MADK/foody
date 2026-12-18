@@ -11,12 +11,16 @@ Web uses HttpOnly sessions and CSRF checks on the recommended same-origin deploy
 ## Tests
 
 ```sh
-dotnet test backend/Foody.Api.Tests   # API: pricing, orders, stock, accounts, reviews, moderation
+dotnet test backend/Foody.Api.Tests   # API: pricing, orders, stock, accounts, security, moderation, reports
 cd web && npm test                    # web business rules and UI
 cd mobile && flutter test             # mobile app
 ```
 
-The API tests run against an in-memory SQLite database, so they need no PostgreSQL server.
+The API tests include integration tests that run the real API against a throwaway PostgreSQL container, so **Docker must be running**. They never use your local or production database. Without Docker, run only the fast tests (in-memory SQLite):
+
+```sh
+dotnet test backend/Foody.Api.Tests --filter "Category!=Integration"
+```
 
 ## Database migrations
 

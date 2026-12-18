@@ -144,3 +144,20 @@ test("fried rice paid extras are added after the recipe portion price", () => {
     920,
   );
 });
+test("quick add uses the cheapest portion whatever order the database returns sizes in", () => {
+  const s = seedState();
+  for (const [id, size, price] of [
+    ["burger", "Small", 950],
+    ["pizza", "Regular", 1500],
+    ["friedrice", "Regular", 800],
+    ["kottu", "Regular", 750],
+    ["sub", "Small", 600],
+  ]) {
+    const f = s.menu.find((f) => f.id === id);
+    const reversed = { ...f, sizes: Object.fromEntries(Object.entries(f.sizes).reverse()) };
+    assert.equal(defaultConfig(reversed).size, size, id);
+    assert.equal(quote(reversed).price, price, id);
+  }
+  const burger = s.menu.find((f) => f.id === "burger");
+  assert.equal(defaultConfig({ ...burger, sizes: { Large: 950, Small: 950 } }).size, "Small");
+});
