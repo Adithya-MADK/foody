@@ -70,7 +70,7 @@ One API serves all three clients. Prices, stock and order rules live only on the
 | Web | Vanilla JavaScript (ES modules), Leaflet maps, no build step |
 | Payments | PayHere Checkout |
 | Deployment | Docker Compose, Caddy (automatic HTTPS) |
-| Tests | xUnit + SQLite in-memory (API), Node test runner (web), Flutter test (mobile) |
+| Tests | xUnit, WebApplicationFactory + PostgreSQL in Docker (API), Node test runner (web), Flutter test (mobile) |
 
 ## Run it locally
 
@@ -96,12 +96,16 @@ flutter run --dart-define=FOODY_API_URL=http://10.0.2.2:5080
 ## Tests
 
 ```sh
-dotnet test backend/Foody.Api.Tests   # 35 API tests: pricing, orders, stock, accounts, reviews, moderation
+dotnet test backend/Foody.Api.Tests   # 82 API tests: pricing, orders, stock, accounts, security, moderation, reports
 cd web && npm test                    # web business rules and UI
 cd mobile && flutter test             # mobile app
 ```
 
-The API tests use an in-memory SQLite database, so they need no PostgreSQL server.
+The API tests include integration tests that run the real API against a throwaway PostgreSQL container, so **Docker must be running**. They never use your local or production database. Without Docker, run only the fast tests (in-memory SQLite):
+
+```sh
+dotnet test backend/Foody.Api.Tests --filter "Category!=Integration"
+```
 
 ## Project structure
 
