@@ -16,6 +16,14 @@ The recommended deployment is one HTTPS origin serving customer web, `/admin/`, 
 
 The private Docker network uses 172.30.40.0/24 (other containers get addresses from 172.30.40.0/25) and trusts only Caddy's fixed proxy address 172.30.40.250. If changing that network, update `Proxy__KnownProxies__0`. Configure backups of both PostgreSQL and the food-uploads volume; test restoration and limit server operator access. Keep OS/container packages maintained. The database schema is managed with EF Core migrations in `backend/Foody.Api/Data/Migrations`; the API applies pending migrations on start. Take a backup before deploying a new version. Legacy guest orders remain owner-visible and are not automatically attached to an account by matching an email.
 
+## Live VM state (foody-vm) — to tidy up
+
+Last updated 2026-12-24. The live API runs commit `72607ff` as image `foody-api:72607ff` (also tagged `latest`). It was built from a laptop `dotnet publish` on the .NET 10.0.16 runtime, not with `up --build` on the VM.
+
+- The VM checkout `~/foody` is still at `81ab661`. Its `compose.production.yaml` has an uncommitted hand edit: the Caddy `172.30.40.250` / `ip_range` fix, which works the same as the committed version (only a comment is missing). Running `git pull` there will refuse until that edit is reset. Do not run `up --build` from that checkout until it has been updated, or it will rebuild old code.
+- Rollback: `docker tag foody-api:rollback-81ab661 foody-api:latest`, then `docker compose -p foody --env-file .env -f compose.production.yaml up -d --no-build --no-deps api`. The schema is unchanged (only `InitialCreate`).
+- Pre-deploy database dump: `~/backups/foody-20261223-1913-pre-72607ff.dump` (VM clock, UTC).
+
 ## PayHere card activation
 
 Use the [official Checkout API](https://support.payhere.lk/api-%26-mobile-sdk/checkout-api). Obtain the merchant ID and the secret generated for the approved production domain/app. Store them as server-only `PAYHERE_MERCHANT_ID` and `PAYHERE_MERCHANT_SECRET`. The approved domain must match `FOODY_DOMAIN` / `Public:Url`. Set enabled=true and sandbox=true for sandbox acceptance, then use approved live credentials with sandbox=false.
