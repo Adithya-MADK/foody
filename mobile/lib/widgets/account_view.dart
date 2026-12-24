@@ -312,7 +312,7 @@ class AccountView extends StatelessWidget {
         const SizedBox(height: 20),
         const Center(
           child: Text(
-            'FOODY · 1.1.0',
+            'FOODY · 1.1.2',
             style: TextStyle(color: Color(0xff7d8676), fontSize: 12),
           ),
         ),

@@ -1,6 +1,6 @@
 # Android release and iOS source
 
-Version 1.1.0+2. Android application label: FOODY. The source includes Android and iOS projects. No private upload key or Apple signing material is included.
+Version 1.1.2+4. Android application label: FOODY. The source includes Android and iOS projects. No private upload key or Apple signing material is included.
 
 ## Store release
 
